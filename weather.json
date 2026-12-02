@@ -1,0 +1,21 @@
+{
+    "latitude": 41.300526,
+    "longitude": 69.21091,
+    "generationtime_ms": 0.03707408905029297,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 447.0,
+    "current_units": {
+        "time": "iso8601",
+        "interval": "seconds",
+        "temperature_2m": "°C",
+        "wind_speed_10m": "m/s"
+    },
+    "current": {
+        "time": "2026-12-02T11:15",
+        "interval": 900,
+        "temperature_2m": 9.8,
+        "wind_speed_10m": 2.77
+    }
+}

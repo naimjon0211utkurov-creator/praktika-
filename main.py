@@ -1,42 +1,28 @@
 
-class Car:
-    def __init__(self, brand, model):
-        self.brand = brand
-        self.model = model
-        self.__fuel = 0
+import requests
+import json
 
-    def refuel(self, litres):
-        if litres > 0:
-            self.__fuel += litres
-            print(f"Заправлено {litres} литров")
-        else:
-            print("Количество топлива должно быть больше 0")
+url = "https://api.open-meteo.com/v1/forecast"
 
-    def drive(self, km):
-        fuel_needed = km * 0.1
+params = {
+    "latitude": 41.2995,
+    "longitude": 69.2401,
+    "current": "temperature_2m,wind_speed_10m",
+    "wind_speed_unit": "ms"
+}
 
-        if self.__fuel >= fuel_needed:
-            self.__fuel -= fuel_needed
-            print(f"{self.brand} {self.model} проехала {km} км")
-        else:
-            print("Недостаточно топлива!")
+response = requests.get(url, params=params)
 
-    def info(self):
-        return f"{self.brand} {self.model}, топливо: {self.__fuel} л"
+if response.status_code == 200:
+    data = response.json()
 
+    temperature = data["current"]["temperature_2m"]
+    wind_speed = data["current"]["wind_speed_10m"]
 
-# Создаём два объекта
-car1 = Car("Daewoo", "Nexia 3")
-car2 = Car("Chevrolet", "Cobalt")
+    print(f"Сейчас в Ташкенте: {temperature}°C, ветер {wind_speed} м/с")
 
-# Проверяем методы первой машины
-car1.refuel(12)
-car1.drive(50)
-print(car1.info())
+    with open("weather.json", "w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, indent=4)
 
-print("--------------------")
-
-# Проверяем методы второй машины
-car2.refuel(20)
-car2.drive(100)
-print(car2.info())
+else:
+    print("Ошибка! Код ответа:", response.status_code)
